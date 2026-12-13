@@ -6,7 +6,6 @@ footer {
 }
 
 footer a.telegram, footer a.github {
-	display: block;
 	margin-bottom: 10px;
 	margin-top: 10px;
 	display: flex;
