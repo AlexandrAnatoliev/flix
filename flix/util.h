@@ -44,15 +44,28 @@ float wrapAngle(float angle) {
 
 // Trim and split string by spaces
 void splitString(String& str, String& token0, String& token1, String& token2) {
+	token0 = "";
+	token1 = "";
+	token2 = "";
+
 	str.trim();
 	if (str.isEmpty()) return;
+
 	char chars[str.length() + 1];
 	str.toCharArray(chars, str.length() + 1);
-	token0 = strtok(chars, " ");
-	token1 = strtok(NULL, " ");
-	token2 = strtok(NULL, "");
-	if (token1.c_str() == NULL) token1 = "";
-	if (token2.c_str() == NULL) token2 = "";
+
+	char* saveptr = nullptr;
+
+	char* p0 = strtok_r(chars, " ", &saveptr);
+	char* p1 = strtok_r(nullptr, " ", &saveptr);
+	char* p2 = strtok_r(nullptr, "", &saveptr);
+
+	if (p0) token0 = p0;
+	if (p1) token1 = p1;
+	if (p2) {
+		token2 = p2;
+		token2.trim();
+	}
 }
 
 // Simplified ESP-NOW Serial without resends
