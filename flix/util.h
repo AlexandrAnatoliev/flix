@@ -56,9 +56,9 @@ void splitString(String& str, String& token0, String& token1, String& token2) {
 
 	char* saveptr = nullptr;
 
-	char* p0 = strtok_r(chars, " ", &saveptr);
-	char* p1 = strtok_r(nullptr, " ", &saveptr);
-	char* p2 = strtok_r(nullptr, "", &saveptr);
+	const char* p0 = strtok_r(chars, " ", &saveptr);
+	const char* p1 = strtok_r(nullptr, " ", &saveptr);
+	const char* p2 = strtok_r(nullptr, "", &saveptr);
 
 	if (p0) token0 = p0;
 	if (p1) token1 = p1;
