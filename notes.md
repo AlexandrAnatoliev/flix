@@ -8,3 +8,9 @@ change `MPU9250.h`:
 //  static constexpr int32_t SPI_READ_CLOCK_ = 15000000;
   static constexpr int32_t SPI_READ_CLOCK_ = 1000000;   // было 15000000
 ```
+
+```
+pio run
+pio run -t upload
+pio device monitor
+```
